@@ -20,6 +20,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ubcctlt/rserve
+          # A release doesn't move `latest`: other WeBWorK sites use it. Move it by hand (README).
+          flavor: latest=false
       - name: Build
         uses: docker/build-push-action@v7
         with:
